@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { VercelAnalytics } from "@/components/analytics/VercelAnalytics";
 import { SITE_URL } from "@/lib/site";
 import { OG_BASE } from "@/lib/seo";
@@ -12,10 +13,18 @@ const displayFont = Space_Grotesk({
   display: "swap",
 });
 
-const monoFont = JetBrains_Mono({
+// JetBrains Mono est hébergée dans le dépôt plutôt que chargée depuis Google
+// au build. Le 16/12/2026, le déploiement de prod a échoué sur cette seule
+// police : depuis la machine de build Vercel (iad1), Turbopack n'a pas su
+// traiter les URL renvoyées par Google Fonts (« next/font/google queries have
+// exactly one entry »), alors que le même commit compilait partout ailleurs.
+// Le fichier est celui que Google sert pour le sous-ensemble latin (v24) :
+// une police variable, d'où une seule source pour les graisses 400 à 700.
+// Licence OFL 1.1 : voir ./fonts/JetBrainsMono-OFL.txt.
+const monoFont = localFont({
+  src: "./fonts/JetBrainsMono-latin.woff2",
   variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: "400 700",
   display: "swap",
 });
 
