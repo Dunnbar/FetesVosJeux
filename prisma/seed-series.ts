@@ -41,7 +41,7 @@ const clips = [
     annonceTemplate: "mariage",
     annonceTitle: "Margaux & Antoine",
     annonceSubtitle: "se marient",
-    annonceBody: "Le 14 septembre 2026 à Étretat",
+    annonceBody: "Le 11 septembre 2027 à Étretat",
     ...common,
   },
   {
@@ -51,7 +51,7 @@ const clips = [
     annonceTemplate: "naissance",
     annonceTitle: "Jules",
     annonceSubtitle: "est arrivé !",
-    annonceBody: "Le 12 juin 2026 · 3,4 kg de bonheur",
+    annonceBody: "Le 3 décembre 2026 · 3,4 kg de bonheur",
     ...common,
   },
   {
@@ -61,7 +61,7 @@ const clips = [
     annonceTemplate: "anniversaire",
     annonceTitle: "Camille",
     annonceSubtitle: "fête ses 30 ans",
-    annonceBody: "Samedi 5 juillet · 20h · chez Manu",
+    annonceBody: "Samedi 3 juillet · 20h · chez Manu",
     ...common,
   },
   {
@@ -72,7 +72,7 @@ const clips = [
     annonceTemplate: "save-the-date",
     annonceTitle: "Sarah & Tom",
     annonceSubtitle: "vous invitent",
-    annonceBody: "Réservez le 12 septembre 2026",
+    annonceBody: "Réservez le 11 septembre 2027",
     ...common,
   },
   {
@@ -82,7 +82,7 @@ const clips = [
     scratchTextOnTop: false,
     annonceTemplate: "naissance",
     annonceTitle: "On attend un bébé",
-    annonceSubtitle: "pour décembre 2026",
+    annonceSubtitle: "pour juin 2027",
     annonceBody: "La famille s'agrandit 🤰",
     ...common,
   },
@@ -94,7 +94,7 @@ const clips = [
     annonceTemplate: "save-the-date",
     annonceTitle: "C'est une fille !",
     annonceSubtitle: "🎀 rose dragée",
-    annonceBody: "Baby Léa arrive en décembre 2026",
+    annonceBody: "Baby Léa arrive en juin 2027",
     ...common,
   },
   {
@@ -104,7 +104,7 @@ const clips = [
     annonceTemplate: "save-the-date",
     annonceTitle: "Crémaillère",
     annonceSubtitle: "chez Léa & Max",
-    annonceBody: "Samedi 19 juillet · 19h · 12 rue des Lilas",
+    annonceBody: "Samedi 17 juillet · 19h · 12 rue des Lilas",
     ...common,
   },
   {
@@ -114,7 +114,7 @@ const clips = [
     annonceTemplate: "mariage",
     annonceTitle: "Julie & Emma",
     annonceSubtitle: "se marient",
-    annonceBody: "Le 20 juin 2026 à Aix-en-Provence",
+    annonceBody: "Le 19 juin 2027 à Aix-en-Provence",
     ...common,
   },
   {
@@ -125,7 +125,7 @@ const clips = [
     annonceTemplate: "mariage",
     annonceTitle: "Marc & Thomas",
     annonceSubtitle: "se marient",
-    annonceBody: "Le 5 septembre 2026 à Lyon",
+    annonceBody: "Le 4 septembre 2027 à Lyon",
     ...common,
   },
   {
@@ -135,7 +135,7 @@ const clips = [
     annonceTemplate: "mariage",
     annonceTitle: "Chloé & Inès",
     annonceSubtitle: "se fiancent",
-    annonceBody: "On fête ça le 14 février 2026",
+    annonceBody: "On fête ça le 14 février 2027",
     ...common,
   },
   {
@@ -156,7 +156,7 @@ const clips = [
     annonceTemplate: "save-the-date",
     annonceTitle: "Baptême de Gabriel",
     annonceSubtitle: "vous êtes invités",
-    annonceBody: "Dimanche 21 juin · 11h · Église St-Pierre",
+    annonceBody: "Dimanche 20 juin · 11h · Église St-Pierre",
     ...common,
   },
   {
@@ -166,7 +166,7 @@ const clips = [
     annonceTemplate: "save-the-date",
     annonceTitle: "Pot de départ",
     annonceSubtitle: "Martine part en retraite",
-    annonceBody: "Vendredi 27 juin · 18h · au bureau",
+    annonceBody: "Vendredi 25 juin · 18h · au bureau",
     ...common,
   },
 ];
