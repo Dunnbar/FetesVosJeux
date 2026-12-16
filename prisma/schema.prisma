@@ -83,6 +83,15 @@ model Scratch {
   // payée via Stripe, on garde la trace du code utilisé pour le suivi.
   giftCode String?
 
+  // D'où vient la commande. "site" = achetée ou offerte via quisygratte.fr ;
+  // "etsy" = honorée manuellement après une commande passée sur Etsy.
+  //
+  // Les cartes "etsy" MASQUENT le CTA « Créer ma carte » sur /g/[code] :
+  // le règlement vendeur Etsy interdit de « permettre ou diriger vers des
+  // transactions hors plate-forme », et ce bouton enverrait l'acheteur (et
+  // tous ses proches) acheter directement sur le site. Boutique suspendue.
+  origine String @default("site") // "site" | "etsy"
+
   // Commande multi-formats : quand l'acheteur prend 2 ou 3 formats, les
   // cartes (une par mécanique) partagent ce groupId et sont payées ensemble.
   // null = carte seule (1 format), comportement historique inchangé.
@@ -111,6 +120,12 @@ model PromoCode {
 
   // Note libre pour le suivi côté admin (ex: "cadeau Marie", "jeu concours").
   note String?
+
+  // Code réservé à l'exécution d'une commande Etsy. La carte créée avec ce
+  // code naît avec origine = "etsy" et n'affiche donc pas le CTA de création.
+  // Les codes cadeaux ordinaires (amis, jeux concours) gardent le CTA : c'est
+  // la boucle virale, et elle n'a rien d'interdit hors d'Etsy.
+  pourEtsy Boolean @default(false)
 
   createdAt DateTime @default(now())
 }

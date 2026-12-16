@@ -15,6 +15,8 @@ export async function generateGiftCodesAction(formData: FormData) {
     Math.max(1, parseInt(String(formData.get("count") ?? "1"), 10) || 1)
   );
   const note = String(formData.get("note") ?? "").trim() || null;
+  // Coché = codes destinés à honorer des commandes Etsy (CTA masqué).
+  const pourEtsy = formData.get("pourEtsy") === "on";
 
   for (let i = 0; i < count; i++) {
     const code = await generateUniqueCode(async (candidate) => {
@@ -24,7 +26,7 @@ export async function generateGiftCodesAction(formData: FormData) {
       });
       return found !== null;
     });
-    await db.promoCode.create({ data: { code, note } });
+    await db.promoCode.create({ data: { code, note, pourEtsy } });
   }
 
   revalidatePath("/admin/codes");

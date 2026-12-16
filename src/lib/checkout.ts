@@ -90,9 +90,22 @@ export async function redeemGiftCode(
     throw new Error("Code cadeau invalide ou déjà utilisé.");
   }
 
+  // Un code marqué `pourEtsy` sert à honorer une commande passée sur Etsy.
+  // La carte en hérite pour masquer le CTA « Créer ma carte » : Etsy interdit
+  // de diriger vers une transaction hors plate-forme. Lu après le claim, donc
+  // le code nous appartient déjà — pas de course possible.
+  const promo = await db.promoCode.findUnique({
+    where: { code: giftCode },
+    select: { pourEtsy: true },
+  });
+
   const scratch = await db.scratch.update({
     where: { code: scratchCode },
-    data: { status: "PAID", giftCode },
+    data: {
+      status: "PAID",
+      giftCode,
+      origine: promo?.pourEtsy ? "etsy" : "site",
+    },
   });
 
   if (scratch.buyerEmail) {

@@ -75,6 +75,22 @@ export default async function AdminCodesPage() {
               className="w-full px-3 py-2 rounded-xl border-2 border-[var(--color-edge)] bg-[var(--color-cream)] text-[var(--color-ink)] placeholder:text-[var(--color-ink-dim)] focus:outline-none focus:border-[var(--color-rose-deep)]"
             />
           </div>
+          {/* Codes d'exécution Etsy : la carte créée avec l'un d'eux
+              n'affichera pas le CTA « Créer ma carte » (Etsy interdit de
+              diriger vers une transaction hors plate-forme). */}
+          <label className="flex items-center gap-2 cursor-pointer select-none pb-2">
+            <input
+              type="checkbox"
+              name="pourEtsy"
+              className="w-4 h-4 accent-[var(--color-rose-deep)]"
+            />
+            <span className="text-xs font-bold">
+              Pour commandes Etsy
+              <span className="block font-normal text-[0.68rem] text-[var(--color-ink-dim)]">
+                masque le CTA sur la carte
+              </span>
+            </span>
+          </label>
           <button type="submit" className="btn-primary">
             Générer ▸
           </button>
@@ -92,6 +108,7 @@ export default async function AdminCodesPage() {
                 <th className="px-4 py-3">Code</th>
                 <th className="px-4 py-3">Statut</th>
                 <th className="px-4 py-3">Note</th>
+                <th className="px-4 py-3">Usage</th>
                 <th className="px-4 py-3">Utilisé par / le</th>
                 <th className="px-4 py-3">Créé le</th>
               </tr>
@@ -121,6 +138,15 @@ export default async function AdminCodesPage() {
                   <td className="px-4 py-3 text-[var(--color-ink-dim)]">
                     {c.note ?? "—"}
                   </td>
+                  <td className="px-4 py-3">
+                    {c.pourEtsy ? (
+                      <span className="inline-block rounded-full px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-widest bg-[var(--color-gold)] text-[var(--color-ink)]">
+                        Etsy
+                      </span>
+                    ) : (
+                      <span className="text-[var(--color-ink-dim)]">Site</span>
+                    )}
+                  </td>
                   <td className="px-4 py-3 text-[var(--color-ink-dim)] font-mono text-[0.7rem]">
                     {c.used
                       ? `${c.usedByScratchCode ?? "?"}${
@@ -136,7 +162,7 @@ export default async function AdminCodesPage() {
               {codes.length === 0 && (
                 <tr>
                   <td
-                    colSpan={5}
+                    colSpan={6}
                     className="px-4 py-10 text-center text-[var(--color-ink-dim)]"
                   >
                     Aucun code pour l&apos;instant — génères-en ci-dessus.

@@ -24,6 +24,8 @@ interface ScratchExperienceProps {
   coverPosY: number;
   coverZoom: number;
   scratchTextOnTop: boolean;
+  /** "site" | "etsy" — voir le masquage du CTA plus bas. */
+  origine: string;
 }
 
 /**
@@ -52,6 +54,7 @@ export function ScratchExperience({
   coverPosY,
   coverZoom,
   scratchTextOnTop,
+  origine,
 }: ScratchExperienceProps) {
   const [revealed, setRevealed] = useState(false);
   const music = useRevealMusic();
@@ -130,7 +133,15 @@ export function ScratchExperience({
           />
         </div>
 
-        {/* CTA viral — apparaît après la révélation */}
+        {/* CTA viral — apparaît après la révélation.
+
+            MASQUÉ pour les cartes issues d'une commande Etsy. Le règlement
+            vendeur Etsy interdit de « permettre ou diriger vers des
+            transactions hors plate-forme » : ce bouton enverrait l'acheteur,
+            et les dizaines de proches à qui il transmet le lien, acheter
+            directement sur le site. C'est un motif de suspension de boutique.
+            L'origine est posée à la création via un code cadeau `pourEtsy`. */}
+        {origine !== "etsy" && (
         <div
           aria-hidden={!revealed}
           className={`mt-16 text-center max-w-md transition-all duration-700 ${
@@ -159,6 +170,7 @@ export function ScratchExperience({
             Créer ma carte ▸
           </Link>
         </div>
+        )}
       </main>
 
       <Fireworks active={showFireworks} />

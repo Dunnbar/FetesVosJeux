@@ -78,6 +78,7 @@ export default async function PublicScratchPage({ params }: PageProps) {
       coverPosY={scratch.coverPosY}
       coverZoom={scratch.coverZoom}
       scratchTextOnTop={scratch.scratchTextOnTop}
+      origine={scratch.origine}
     />
   );
 }
